@@ -83,7 +83,7 @@ public class MembresiaService {
         membresia.setCliente(cliente);
         membresia.setFechaVencimiento(
                 membresia.getFechaInicio().plusDays(membresia.getDuracion()));
-        membresia.setEstado("ACTIVA");
+        membresia.setEstado("Activa");
         actualizarVigencia(membresia);
         return membresiaRepository.save(membresia);
     }
@@ -107,19 +107,19 @@ public class MembresiaService {
     @Transactional
     public Membresia desactivar(Integer id) {
         Membresia membresia = buscarPorId(id);
-        membresia.setEstado("INACTIVA");
+        membresia.setEstado("Inactiva");
         return membresiaRepository.save(membresia);
     }
 
     // RF-02.4: define si la membresía está ACTIVA o VENCIDA según la fecha de hoy
     private void actualizarVigencia(Membresia membresia) {
-        if ("INACTIVA".equals(membresia.getEstado())) {
+        if ("Inactiva".equals(membresia.getEstado())) {
             return;
         }
         if (membresia.getFechaVencimiento().isBefore(LocalDate.now())) {
-            membresia.setEstado("VENCIDA");
+            membresia.setEstado("Vencida");
         } else {
-            membresia.setEstado("ACTIVA");
+            membresia.setEstado("Activa");
         }
     }
 }
